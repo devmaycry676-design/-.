@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мировоззрение & Убеждения</title>
+    <style>
+        /* Новая благородная палитра */
+        :root {
+            --bg-dark: #121214; /* Глубокий графитовый фон */
+            --bg-surface: #1a1a1e; /* Фон для карточек/блоков */
+            --text-primary: #e5e5e7; /* Мягкий белый текст */
+            --text-muted: #9a9a9f; /* Серый текст для второстепенных мыслей */
+            --border-subtle: #2a2a30; /* Строгие тонкие границы */
+            --font-serif: 'Georgia', Cambria, Times, serif; /* Книжный шрифт для смыслов */
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            letter-spacing: 0.2px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* Шапка */
+        header {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 25px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Главный манифест (Hero) */
+        .hero {
+            padding: 80px 0 60px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-quote {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: #ffffff;
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Три столпа (Базис) */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .pillar-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 30px 25px;
+            border-radius: 4px;
+        }
+
+        .pillar-num {
+            font-family: var(--font-serif);
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .pillar-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .pillar-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Раздел эссе / Лента */
+        .feed-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .essay-item {
+            margin-bottom: 50px;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .essay-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .essay-title {
+            font-family: var(--font-serif);
+            font-size: 1.7rem;
+            color: #fff;
+            margin-bottom: 12px;
+            transition: color 0.2s ease;
+        }
+
+        .essay-item:hover .essay-title {
+            color: var(--text-muted);
+        }
+
+        .essay-description {
+            color: var(--text-primary);
+            font-size: 1rem;
+            max-width: 780px;
+        }
+
+        /* Подвал */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .pillars {
+                grid-template-columns: 1fr;
+            }
+            .hero-quote {
+                font-size: 1.7rem;
+            }
+            .header-wrap {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-wrap">
+            <div class="brand">Logos.</div>
+            <nav>
+                <a href="#">Манифест</a>
+                <a href="#">Записи</a>
+                <a href="#">Библиотека</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-quote">«Кризис мировоззрения начинается там, где человек перестает задавать себе вопрос: во что я верю на самом деле?»</h1>
+            <p class="hero-sub">Пространство для критического анализа убеждений, внутренней психологии и поиска твердых ориентиров в эпоху хаоса.</p>
+        </div>
+    </section>
+
+    <section class="container pillars">
+        <div class="pillar-card">
+            <div class="pillar-num">01 / Намерение</div>
+            <h3 class="pillar-title">Ценности</h3>
+            <p class="pillar-text">То, что имеет истинную важность, когда убраны внешние маркеры успеха. Наш внутренний компас в моменты выбора.</p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-num">02 / Оптика</div>
+            <h3 class="pillar-title">Мировоззрение</h3>
+            <p class="pillar-text">Фильтр, через который мы смотрим на структуру общества, мотивы людей, классическую культуру и историю.</p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-num">03 / Стержень</div>
+            <h3 class="pillar-title">Убеждения</h3>
+            <p class="pillar-text">Правила, которые мы сознательно защищаем. То, что формирует сильный характер и не позволяет прогнуться под обстоятельства.</p>
+        </div>
+    </section>
+
+    <main class="container feed-section">
+        <h2 class="section-title">Избранные эссе</h2>
+
+        <a href="#" class="essay-item">
+            <div class="essay-meta">Психология характера • 5 мин чтения</div>
+            <h3 class="essay-title">Иллюзия чужих целей: как медиа формируют наше "я"</h3>
+            <p class="essay-description">Разбор механизмов, с помощью которых массовая культура незаметно подменяет личные убеждения человека готовыми шаблонами поведения. Как вовремя заметить ментальный фастфуд и вернуться к собственному критическому мышлению.</p>
+        </a>
+
+        <a href="#" class="essay-item">
+            <div class="essay-meta">Философия & Мораль • 8 мин чтения</div>
+            <h3 class="essay-title">Достоевский и Ницше: разговор о подлинной свободе духа</h3>
+            <p class="essay-description">Анализ психологической стойкости человека в условиях кризиса смыслов. Почему столкновение с внутренними противоречиями — это не слабость, а единственная точка старта для сборки сильной личности.</p>
+        </a>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Logos Project. Осознанность как выбор.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
